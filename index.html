@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05040c" />
+<title>JEKCUAN KUIZ</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 28px; text-align: center;
+    background: radial-gradient(120% 80% at 50% 0%, #1a1033 0%, #0a0817 45%, #05040c 100%);
+    color: #e9e6f5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .badge {
+    width: 96px; height: 96px; border-radius: 26px;
+    background: linear-gradient(135deg, #7c3aed, #22d3ee);
+    display: grid; place-items: center;
+    box-shadow: 0 18px 40px -12px rgba(124, 58, 237, .75);
+    animation: pop .6s cubic-bezier(.2, .9, .3, 1.2) both;
+  }
+  .badge svg { width: 58px; height: 58px; display: block; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .14em; font-weight: 800; }
+  p  { margin: 0; font-size: 13.5px; line-height: 1.6; color: #a79fc4; max-width: 300px; }
+  .bar { width: 132px; height: 3px; border-radius: 99px; background: rgba(255,255,255,.09); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 40%; border-radius: 99px;
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee); animation: slide 1.05s ease-in-out infinite; }
+  .btn {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px;
+    padding: 12px 22px; border-radius: 14px; color: #0a0817;
+    background: linear-gradient(135deg, #f5c451, #8b5cf6);
+  }
+  .err { color: #f5c451; font-size: 13px; }
+  @keyframes slide { 0% { transform: translateX(-105%); } 100% { transform: translateX(320%); } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8l5.9 14.3L52 28l-14.1 5.7L32 48l-5.9-14.3L12 28l14.1-5.7z" fill="#0a0817" opacity=".85"/>
+      <circle cx="32" cy="54" r="3" fill="#0a0817" opacity=".85"/>
+    </svg>
+  </div>
+
+  <h1>JEKCUAN KUIZ</h1>
+  <p id="msg">Menyiapkan aplikasi…</p>
+  <div class="bar" id="bar"><i></i></div>
+  <button class="btn" id="retry" hidden>COBA LAGI</button>
+
+<script>
+  /* ── SATU-SATUNYA BARIS YANG PERLU KAMU UBAH ─────────────────────────
+     Ganti dengan alamat website kamu setelah deploy ke Vercel.
+     Contoh: https://jekcuan-kuiz.vercel.app
+     ──────────────────────────────────────────────────────────────────── */
+  var SITE_URL = "https://jekcuan.vercel.app";
+
+  var msg = document.getElementById("msg");
+  var bar = document.getElementById("bar");
+  var retry = document.getElementById("retry");
+
+  function fail(text) {
+    msg.textContent = text;
+    msg.className = "err";
+    bar.hidden = true;
+    retry.hidden = false;
+  }
+
+  function open() {
+    if (!/^https?:\/\//i.test(SITE_URL) || SITE_URL.indexOf("GANTI-DENGAN") === 0) {
+      fail("Alamat website belum diisi. Buka index.html di dalam ZIP ini, isi SITE_URL dengan domain Vercel kamu, lalu build ulang.");
+      return;
+    }
+    if (navigator.onLine === false) {
+      fail("Tidak ada koneksi internet. Sambungkan HP lalu coba lagi.");
+      return;
+    }
+    window.location.replace(SITE_URL);
+  }
+
+  retry.addEventListener("click", function () {
+    retry.hidden = true;
+    bar.hidden = false;
+    msg.className = "";
+    msg.textContent = "Menyambungkan…";
+    open();
+  });
+
+  window.addEventListener("offline", function () {
+    fail("Koneksi terputus. Periksa jaringan lalu coba lagi.");
+  });
+
+  setTimeout(open, 700);
+</script>
+</body>
+</html>
